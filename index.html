@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>평일 야간근무 수당 계산기</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🌙 평일 야간근무 수당 계산기</h1>
+            <p>근무 시간을 입력하면 주간/야간 수당과 휴게시간이 자동 계산됩니다.</p>
+        </header>
+
+        <main>
+            <!-- 1. 근무 입력 섹션 -->
+            <section class="input-section">
+                <h2>근무 정보 입력</h2>
+                <form id="calc-form">
+                    <div class="input-group">
+                        <label for="work-date">근무 날짜</label>
+                        <input type="date" id="work-date" required>
+                    </div>
+
+                    <div class="input-flex">
+                        <div class="input-group">
+                            <label for="start-time">시작 시간 (HH:MM)</label>
+                            <input type="text" id="start-time" placeholder="예: 19:00" required>
+                            <span class="error-msg" id="start-error"></span>
+                        </div>
+                        <div class="input-group">
+                            <label for="end-time">종료 시간 (HH:MM)</label>
+                            <input type="text" id="end-time" placeholder="예: 04:30" required>
+                            <span class="error-msg" id="end-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="input-flex">
+                        <div class="input-group">
+                            <label for="day-wage">주간 시급 (원)</label>
+                            <input type="number" id="day-wage" value="10000" min="0" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="night-wage">야간 시급 (원)</label>
+                            <input type="number" id="night-wage" value="15000" min="0" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="save-btn">계산 및 내역 저장</button>
+                </form>
+            </section>
+
+            <!-- 2. 실시간 계산 결과 안내판 -->
+            <section class="info-section">
+                <h2>💡 계산 규칙 안내</h2>
+                <ul>
+                    <li><strong>시간 단위:</strong> 30분 단위로 절사 계산됩니다.</li>
+                    <li><strong>휴게 시간:</strong> 4시간 근무마다 30분씩 자동 부여됩니다.</li>
+                    <li><strong>야간 근무:</strong> 22:00부터 다음날 06:00 사이의 근무입니다.</li>
+                    <li>혼합 근무 시 휴게시간은 주간 근무에서 우선 차감됩니다.</li>
+                </ul>
+            </section>
+        </main>
+
+        <!-- 3. 저장된 기록 섹션 -->
+        <section class="list-section">
+            <h2>📊 근무 수당 정산 내역 (<span id="record-count">0</span>건)</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>날짜</th>
+                            <th>근무시간</th>
+                            <th>총 시간</th>
+                            <th>휴게</th>
+                            <th>주간근무</th>
+                            <th>야간근무</th>
+                            <th>총 수당</th>
+                            <th>유형</th>
+                            <th>관리</th>
+                        </tr>
+                    </thead>
+                    <tbody id="record-list">
+                        <!-- JS에서 동적으로 채워짐 -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 평일 야간근무 수당 계산 시스템. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
